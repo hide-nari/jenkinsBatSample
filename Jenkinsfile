@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment{
-        INPUT_PATH = '/html'
+        INPUT_PATH = 'html'
         PUT_SERVER = '52.197.177.236'
         PUT_PATH = '/efs-one/html'
     }
