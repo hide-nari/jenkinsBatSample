@@ -13,11 +13,13 @@ pipeline {
             name: 'GIT_URL',
             defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
             description: 'git url'
+            trim:true
             )
         string(
             name: 'BRANCH',
             defaultValue: 'main',
             description: 'git branch'
+            trim:true
         )
     }
 
