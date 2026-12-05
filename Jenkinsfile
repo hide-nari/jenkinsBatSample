@@ -5,8 +5,7 @@ pipeline {
         stage('one') {
             steps {
                 echo 'one'
-                sh 'printenv'
-                sh 'ls -la'
+                sh 'sftp -i /Users/one/.ssh/mac.pem ec2-user@52.197.177.236'
             }
         }
         stage('two') {
