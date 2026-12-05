@@ -8,20 +8,20 @@ pipeline {
         PUT_PATH = '/efs-one/html'
     }
 
-//     parameters {
-//         string(
-//             name: 'GIT_URL',
-//             defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
-//             description: 'git url'
-//             trim:true
-//             )
-//         string(
-//             name: 'BRANCH',
-//             defaultValue: 'main',
-//             description: 'git branch'
-//             trim:true
-//         )
-//     }
+    parameters {
+        string(
+            name: 'git_url',
+            defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
+            description: 'git url'
+            trim:true
+            )
+        string(
+            name: 'branch',
+            defaultValue: 'main',
+            description: 'git branch'
+            trim:true
+        )
+    }
 
     stages {
         stage('scp file transfer') {
