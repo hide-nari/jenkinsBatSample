@@ -11,7 +11,7 @@ pipeline {
     parameters {
         string(
             name: 'branch',
-            defaultValue: 'main',
+            defaultValue: 'develop',
             description: 'git branch',
             trim: true
         )
