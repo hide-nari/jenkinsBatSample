@@ -5,6 +5,8 @@ pipeline {
         stage('one') {
             steps {
                 echo 'one'
+                sh 'printenv'
+                sh 'ls -la'
             }
         }
         stage('two') {
