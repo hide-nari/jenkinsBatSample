@@ -9,18 +9,18 @@ pipeline {
     }
 
     parameters {
-        string(
-            name: 'GIT_URL',
-            defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
-            description: 'git url'
-            trim:true
-            )
-        string(
-            name: 'BRANCH',
-            defaultValue: 'main',
-            description: 'git branch'
-            trim:true
-        )
+//         string(
+//             name: 'GIT_URL',
+//             defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
+//             description: 'git url'
+//             trim:true
+//             )
+//         string(
+//             name: 'BRANCH',
+//             defaultValue: 'main',
+//             description: 'git branch'
+//             trim:true
+//         )
     }
 
     stages {
