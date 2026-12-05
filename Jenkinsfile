@@ -20,7 +20,7 @@ pipeline {
     stages {
         stage('scp file transfer') {
             steps {
-                echo "target branch:${branch}"
+//                 echo "target branch:${branch1}"
                 sh "scp -i /Users/one/.ssh/mac.pem -r ${INPUT_PATH} ${USER_NAME}@${PUT_SERVER}:${PUT_PATH}"
             }
         }
