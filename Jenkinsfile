@@ -35,7 +35,7 @@ pipeline {
                             load '.env/dev.groovy'
                             break
                         case "qa":
-                            load '.env/qa.groovy'
+                            load ".env/${env.environment}.groovy"
                             break
                         case "prod":
                             load '.env/prod.groovy'
