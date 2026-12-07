@@ -32,13 +32,13 @@ pipeline {
                 script{
                     switch(env.environment){
                         case "dev":
-                            def config = load 'dev.groovy'
+                            def config = load 'env/dev.groovy'
                             break
                         case "qa":
                             def config = load 'env/qa.groovy'
                             break
                         case "prod":
-                            def config = load 'prod.groovy'
+                            def config = load 'env/prod.groovy'
                             break
                     }
                     echo "サーバー: ${env.TARGET_SERVER}"
