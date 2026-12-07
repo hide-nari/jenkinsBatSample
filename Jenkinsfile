@@ -31,7 +31,7 @@ pipeline {
 //                 sh "scp -i /Users/one/.ssh/mac.pem -r ${INPUT_PATH} ${USER_NAME}@${PUT_SERVER}:${PUT_PATH}"
                 sh '''
                     sftp -i /Users/one/.ssh/mac.pem ${USER_NAME}@${PUT_SERVER} << EOF
-                    put -r html /efs-one/html
+                    put -r ${INPUT_PATH} ${PUT_PATH}
                     quit
                     EOF
                 '''
