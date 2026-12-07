@@ -8,21 +8,21 @@ pipeline {
 
     parameters {
         string(
-            name: 'git_url',
-            defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
-            description: 'git url',
+            name: 'BLD_GIT_URL',
+            defaultValue: '',
+            description: 'リポジトリURL',
             trim: true
         )
         string(
-            name: 'target_branch',
-            defaultValue: 'develop',
-            description: 'git branch',
+            name: 'BLD_BRANCH',
+            defaultValue: 'dummy',
+            description: 'ビルドするブランチ',
             trim: true
         )
         string(
-            name: 'environment',
-            defaultValue: 'qa',
-            description: 'environment',
+            name: 'DEPLOY_ROOT',
+            defaultValue: 'deploy_dev',
+            description: 'deploy root directory',
         )
     }
 
