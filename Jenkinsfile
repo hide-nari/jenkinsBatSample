@@ -27,7 +27,7 @@ pipeline {
     }
 
     stages {
-        stage('init parameters') {
+        stage('init parameters get') {
             steps {
                 script{
                     load ".env/${env.environment}.groovy"
