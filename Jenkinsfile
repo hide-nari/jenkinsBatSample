@@ -31,7 +31,6 @@ pipeline {
             steps {
                 script{
                         load ".env/${env.environment}.groovy"
-                    }
                 }
             }
         }
