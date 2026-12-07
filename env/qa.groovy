@@ -1,1 +1,0 @@
-env.TARGET_SERVER = 'qa'

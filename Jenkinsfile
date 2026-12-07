@@ -32,18 +32,15 @@ pipeline {
                 script{
                     switch(env.environment){
                         case "dev":
-                            def config = load 'env/dev.groovy'
+                            def config = load '.env/dev.groovy'
                             break
                         case "qa":
-                            def config = load 'env/qa.groovy'
+                            def config = load '.env/qa.groovy'
                             break
                         case "prod":
-                            def config = load 'env/prod.groovy'
+                            def config = load '.env/prod.groovy'
                             break
                     }
-                    echo "サーバー: ${env.TARGET_SERVER}"
-                    env.USER_NAME = "ec2-user"
-                    env.PUT_SERVER = "54.249.218.54"
                 }
             }
         }
