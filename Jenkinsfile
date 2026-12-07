@@ -2,9 +2,9 @@ pipeline {
     agent any
 
     environment{
-        USER_NAME = 'ec2-user'
+//         USER_NAME = 'ec2-user'
         INPUT_PATH = 'html'
-        PUT_SERVER = '54.249.218.54'
+//         PUT_SERVER = '54.249.218.54'
         PUT_PATH = '/efs-one/html'
     }
 
@@ -24,6 +24,12 @@ pipeline {
     }
 
     stages {
+        stage('init parameters'){
+            script{
+                env.USER_NAME = "ec2-user"
+                env.PUT_SERVER = "54.249.218.54"
+            }
+        }
         stage('scp file transfer') {
             steps {
 //                 echo "target url:${git_url}"
