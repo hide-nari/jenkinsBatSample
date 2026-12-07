@@ -30,16 +30,7 @@ pipeline {
         stage('init parameters') {
             steps {
                 script{
-                    switch(env.environment){
-                        case "dev":
-                            load '.env/dev.groovy'
-                            break
-                        case "qa":
-                            load ".env/${env.environment}.groovy"
-                            break
-                        case "prod":
-                            load '.env/prod.groovy'
-                            break
+                        load ".env/${env.environment}.groovy"
                     }
                 }
             }
