@@ -14,7 +14,7 @@ pipeline {
             trim: true
         )
         string(
-            name: 'target_branch',
+            name: 'branch',
             defaultValue: 'develop',
             description: 'git branch',
             trim: true
