@@ -21,7 +21,7 @@ pipeline {
         )
         string(
             name: 'DEPLOY_ROOT',
-            defaultValue: 'qa',
+            defaultValue: 'prod',
             description: 'deploy root directory',
         )
     }
