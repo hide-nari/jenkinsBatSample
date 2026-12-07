@@ -30,6 +30,7 @@ pipeline {
 //                 echo "target branch:${target_branch}"
 //                 sh "scp -i /Users/one/.ssh/mac.pem -r ${INPUT_PATH} ${USER_NAME}@${PUT_SERVER}:${PUT_PATH}"
                 sh "sftp -i /Users/one/.ssh/mac.pem ${USER_NAME}@${PUT_SERVER}"
+                sh "put -r html /efs-one/html"
             }
         }
     }
