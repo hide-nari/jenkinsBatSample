@@ -35,7 +35,7 @@ pipeline {
                             def config = load 'dev.groovy'
                             break
                         case "qa":
-                            def config = load 'qa.groovy'
+                            def config = load 'env/qa.groovy'
                             break
                         case "prod":
                             def config = load 'prod.groovy'
