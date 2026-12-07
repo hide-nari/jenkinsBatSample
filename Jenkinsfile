@@ -2,9 +2,7 @@ pipeline {
     agent any
 
     environment{
-//         USER_NAME = 'ec2-user'
         INPUT_PATH = 'html'
-//         PUT_SERVER = '54.249.218.54'
         PUT_PATH = '/efs-one/html'
     }
 
@@ -21,12 +19,20 @@ pipeline {
             description: 'git branch',
             trim: true
         )
+        string(
+            name: 'env',
+            defaultValue: 'qa',
+            description: 'environment',
+        )
     }
 
     stages {
         stage('init parameters') {
             steps {
                 script{
+                    def props = readProperties file: 'config.properties'
+                    env.APP_ENV = props.APP_ENV
+                    echo "環境: ${env.APP_ENV}, バージョン: ${props.VERSION}"
                     env.USER_NAME = "ec2-user"
                     env.PUT_SERVER = "54.249.218.54"
                 }
@@ -34,8 +40,6 @@ pipeline {
         }
         stage('scp file transfer') {
             steps {
-//                 echo "target url:${git_url}"
-//                 echo "target branch:${target_branch}"
 //                 sh "scp -i /Users/one/.ssh/mac.pem -r ${INPUT_PATH} ${USER_NAME}@${PUT_SERVER}:${PUT_PATH}"
                 sh '''
                     sftp -b - -i /Users/one/.ssh/mac.pem ${USER_NAME}@${PUT_SERVER} << EOF
