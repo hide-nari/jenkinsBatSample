@@ -30,7 +30,7 @@ pipeline {
         stage('init parameters') {
             steps {
                 script{
-                        load ".env/${env.environment}.groovy"
+                    load ".env/${env.environment}.groovy"
                 }
             }
         }
