@@ -3,7 +3,7 @@ pipeline {
 
     environment{
         INPUT_PATH = 'html'
-        PUT_PATH = '/efs-one/html'
+        PUT_PATH = '/html'
     }
 
     parameters {
