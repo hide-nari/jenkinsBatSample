@@ -1,1 +1,1 @@
-env.TARGET_SERVER = '192.168.11.2'
+env.TARGET_SERVER = 'prod'
