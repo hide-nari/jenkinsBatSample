@@ -32,13 +32,13 @@ pipeline {
                 script{
                     switch(env.environment){
                         case "dev":
-                            def config = load '.env/dev.groovy'
+                            load '.env/dev.groovy'
                             break
                         case "qa":
-                            def config = load '.env/qa.groovy'
+                            load '.env/qa.groovy'
                             break
                         case "prod":
-                            def config = load '.env/prod.groovy'
+                            load '.env/prod.groovy'
                             break
                     }
                 }
