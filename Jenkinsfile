@@ -30,9 +30,8 @@ pipeline {
         stage('init parameters') {
             steps {
                 script{
-                    def props = readProperties file: 'config.properties'
-//                     env.APP_ENV = props.APP_ENV
-//                     echo "環境: ${env.APP_ENV}, バージョン: ${props.VERSION}"
+                    def config = load 'vars.groovy'
+                    echo "サーバー: ${env.TARGET_SERVER}"
                     env.USER_NAME = "ec2-user"
                     env.PUT_SERVER = "54.249.218.54"
                 }
