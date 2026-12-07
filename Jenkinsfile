@@ -8,21 +8,21 @@ pipeline {
 
     parameters {
         string(
-            name: 'git_url',
+            name: 'BLD_GIT_URL',
             defaultValue: 'https://github.com/hide-nari/jenkinsBatSample.git',
-            description: 'git url',
+            description: 'リポジトリURL',
             trim: true
         )
         string(
-            name: 'target_branch',
+            name: 'BLD_BRANCH',
             defaultValue: 'develop',
-            description: 'git branch',
+            description: 'ビルドするブランチ',
             trim: true
         )
         string(
-            name: 'environment',
+            name: 'DEPLOY_ROOT',
             defaultValue: 'qa',
-            description: 'environment',
+            description: 'deploy root directory',
         )
     }
 
@@ -30,7 +30,7 @@ pipeline {
         stage('init parameters get') {
             steps {
                 script{
-                    load ".env/${env.environment}.groovy"
+                    load ".env/${env.DEPLOY_ROOT}.groovy"
                 }
             }
         }
