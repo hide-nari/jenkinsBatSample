@@ -30,7 +30,7 @@ pipeline {
         stage('init parameters') {
             steps {
                 script{
-//                     def props = readProperties file: 'config.properties'
+                    def props = readProperties file: 'config.properties'
 //                     env.APP_ENV = props.APP_ENV
 //                     echo "環境: ${env.APP_ENV}, バージョン: ${props.VERSION}"
                     env.USER_NAME = "ec2-user"
