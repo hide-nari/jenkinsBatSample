@@ -4,7 +4,7 @@ pipeline {
     environment{
         USER_NAME = 'ec2-user'
         INPUT_PATH = 'html'
-        PUT_SERVER = '52.197.177.236'
+        PUT_SERVER = '54.249.218.54'
         PUT_PATH = '/efs-one/html'
     }
 
